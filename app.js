@@ -75,9 +75,17 @@ function answer(i) {
   });
   const last = quiz.i + 1 >= quiz.list.length;
   $("#fb").innerHTML = `<div class="mark" style="color:var(${ok ? "--ok" : "--ng"})">${ok ? "⭕ 正解！" : "❌ 不正解　正解：" + esc(x.a)}</div>
-  <div class="exp">${esc(x.e)}</div>
+  <div class="exp">${expHtml(x)}</div>
   <button class="btn" id="next">${last ? "結果を見る" : "次の問題へ"}（Enter）</button>`;
   $("#next").onclick = next;
+}
+function expHtml(x) {
+  let h = x.x ? "" : `<div class="one">${esc(x.e)}</div>`;
+  (x.x || "").split("\n").filter(Boolean).forEach(l => {
+    const k = l.indexOf("｜");
+    h += k > 0 ? `<div class="ln"><span class="lb">${esc(l.slice(0, k))}</span>${esc(l.slice(k + 1))}</div>` : `<div class="ln">${esc(l)}</div>`;
+  });
+  return h;
 }
 function next() {
   quiz.i++;
